@@ -1,0 +1,24 @@
+{
+  "run": "k5",
+  "retriever_k": 5,
+  "test_cases": 20,
+  "threshold": 0.7,
+  "metrics": {
+    "answer_relevancy": {
+      "mean": 0.9916666666666667,
+      "pass_rate": 1.0
+    },
+    "faithfulness": {
+      "mean": 1.0,
+      "pass_rate": 1.0
+    },
+    "context_relevancy": {
+      "mean": 0.26086481522433536,
+      "pass_rate": 0.0
+    },
+    "correctness": {
+      "mean": 0.9113417490807965,
+      "pass_rate": 1.0
+    }
+  }
+}
