@@ -4,6 +4,24 @@ An evaluation lab for a RAG (retrieval-augmented generation) app: answer questio
 
 **Stack:** Python 3.12 · LangChain agents · OpenAI (`gpt-4o`, `text-embedding-3-large`) · DeepEval · Streamlit · uv
 
+![Dashboard: four retrieval settings compared on four metrics](screenshots/dashboard-overview.jpg)
+
+## Results (20 golden questions, gpt-4o)
+| Run | Answer relevancy | Faithfulness | Contextual relevancy | Correctness |
+|---|---|---|---|---|
+| k=1 | 0.950 | 1.000 | **0.654** | 0.879 |
+| k=2 | 0.928 | 0.950 | 0.428 | 0.875 |
+| k=3 | **0.992** | 1.000 | 0.360 | **0.914** |
+| k=5 | **0.992** | 1.000 | 0.261 | 0.911 |
+
+- **k=3 is the sweet spot:** best correctness and answer relevancy; k=5 only adds noise.
+- **Contextual relevancy falls as k grows:** more chunks, more off-topic text.
+- **Retrieval-ranking failure:** "How do emperor penguins keep their egg warm?" fails at k=1 and k=2 (the right paragraph isn't in the top results), so the app correctly says the PDF lacks the answer.
+- **Judge false negative:** at k=2 a correct answer about steering got answer relevancy 0.67 for adding extra detail, a reminder that LLM-as-a-judge scores need human spot checks.
+- The unanswerable question ("How long do penguins live?") is refused in every run, with no made-up answer.
+
+![Dashboard: questions failing at least one metric for a run](screenshots/dashboard-failures.jpg)
+
 ## What it measures
 | Metric | Checks | Catches |
 |---|---|---|

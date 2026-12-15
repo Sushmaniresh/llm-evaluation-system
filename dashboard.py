@@ -5,6 +5,7 @@ Usage: uv run streamlit run dashboard.py
 import json
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -27,11 +28,33 @@ summary = pd.DataFrame(rows).set_index("run")
 
 st.subheader("Average score per run")
 st.dataframe(summary.style.format({m: "{:.3f}" for m in METRICS}), use_container_width=True)
-st.bar_chart(summary[METRICS])
+long = summary[METRICS].reset_index().melt("run", var_name="metric", value_name="score")
+chart = (
+    alt.Chart(long)
+    .mark_bar()
+    .encode(
+        x=alt.X("run:N", title="Run"),
+        xOffset="metric:N",
+        y=alt.Y("score:Q", scale=alt.Scale(domain=[0, 1]), title="Mean score"),
+        color=alt.Color("metric:N", title="Metric"),
+        tooltip=["run", "metric", alt.Tooltip("score:Q", format=".3f")],
+    )
+    .properties(height=320)
+)
+st.altair_chart(chart, use_container_width=True)
 
-# Drill into one run: which questions failed?
+# Best run for each metric
+st.subheader("Best score by metric")
+best = pd.DataFrame([{"Metric": m, "Best run": summary[m].idxmax(), "Score": summary[m].max()} for m in METRICS])
+st.dataframe(best.style.format({"Score": "{:.3f}"}), hide_index=True, use_container_width=True)
+
+# Drill into one run: metric cards + which questions failed
 st.subheader("Inspect a run")
 run = st.selectbox("Run", summary.index)
+cards = st.columns(len(METRICS) + 1)
+cards[0].metric("Retriever k", int(summary.loc[run, "k"]))
+for col, m in zip(cards[1:], METRICS):
+    col.metric(m.replace("_", " ").title(), f"{summary.loc[run, m]:.3f}")
 detail = pd.read_json(Path("runs") / run / "evaluated.jsonl", lines=True)
 threshold = st.slider("Pass threshold", 0.0, 1.0, 0.7, 0.05)
 detail["failed_metrics"] = detail[METRICS].apply(lambda r: ", ".join(m for m in METRICS if r[m] < threshold), axis=1)
