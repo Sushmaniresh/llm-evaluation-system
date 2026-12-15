@@ -1,0 +1,19 @@
+[project]
+name = "llm-evaluation-system"
+version = "0.1.0"
+description = "RAG evaluation lab with DeepEval"
+readme = "README.md"
+authors = [
+    { name = "Sushmaniresh", email = "sushma2000n@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "deepeval>=4.3.7",
+    "langchain>=1.7.0",
+    "langchain-openai>=1.8.10",
+    "langchain-text-splitters>=1.2.0",
+    "pandas>=3.1.2",
+    "pymupdf>=2.2",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.68.0",
+]
