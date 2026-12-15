@@ -31,6 +31,8 @@ An evaluation lab for a RAG (retrieval-augmented generation) app: answer questio
 | Correctness (GEval) | Does the answer match the expected answer? | Wrong facts |
 
 ## How it works
+![Architecture: RAG app on the left, DeepEval evaluation harness on the right](screenshots/architecture.svg)
+
 ```
 PDF -> chunks -> embeddings (in-memory vector store)
 question -> LangChain agent -> search_pdf tool (top-k chunks) -> gpt-4o -> structured answer

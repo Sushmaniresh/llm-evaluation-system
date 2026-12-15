@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="590" viewBox="0 0 1180 590" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .t { font-size: 15px; font-weight: 600; fill: #1f2328; text-anchor: middle; }
+      .s { font-size: 12.5px; fill: #57606a; text-anchor: middle; }
+      .pt { font-size: 20px; font-weight: 700; fill: #1f2328; }
+      .ps { font-size: 13px; fill: #57606a; }
+      .ch { font-size: 12px; font-weight: 700; fill: #57606a; text-anchor: middle; letter-spacing: 0.5px; }
+      .l { font-size: 12px; fill: #57606a; font-style: italic; }
+      .a { stroke: #57606a; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .x { stroke: #1f2328; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.5; }
+      .idx { fill: #e8f0fe; stroke: #4a7bd0; stroke-width: 1.5; }
+      .ans { fill: #e7f5ec; stroke: #3a9a5b; stroke-width: 1.5; }
+      .evl { fill: #fff3e0; stroke: #e08a00; stroke-width: 1.5; }
+      .cmp { fill: #f3e8fd; stroke: #8a4fd0; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1180" height="590" fill="#ffffff"/>
+
+  <!-- ===== Left panel: RAG app ===== -->
+  <rect x="20" y="20" width="550" height="550" rx="16" class="panel"/>
+  <text x="44" y="56" class="pt">RAG app</text>
+  <text x="140" y="56" class="ps">rag/ · LangChain + OpenAI</text>
+  <text x="160" y="96" class="ch">INDEX (ONCE)</text>
+  <text x="440" y="96" class="ch">ANSWER (PER QUESTION)</text>
+
+  <rect x="60" y="110" width="200" height="60" rx="10" class="idx"/>
+  <text x="160" y="136" class="t">PDF</text><text x="160" y="156" class="s">Penguins_ACL.pdf</text>
+  <rect x="60" y="200" width="200" height="60" rx="10" class="idx"/>
+  <text x="160" y="226" class="t">Chunker</text><text x="160" y="246" class="s">PyMuPDF · 10 paragraphs</text>
+  <rect x="60" y="290" width="200" height="60" rx="10" class="idx"/>
+  <text x="160" y="316" class="t">Embeddings</text><text x="160" y="336" class="s">text-embedding-3-large</text>
+  <rect x="60" y="380" width="200" height="60" rx="10" class="idx"/>
+  <text x="160" y="406" class="t">Vector store</text><text x="160" y="426" class="s">in-memory</text>
+  <path d="M160,170 V196" class="a"/><path d="M160,260 V286" class="a"/><path d="M160,350 V376" class="a"/>
+
+  <rect x="340" y="110" width="200" height="60" rx="10" class="ans"/>
+  <text x="440" y="136" class="t">System prompt</text><text x="440" y="156" class="s">answer only from the PDF</text>
+  <rect x="340" y="200" width="200" height="80" rx="10" class="ans"/>
+  <text x="440" y="230" class="t">Agent</text><text x="440" y="250" class="s">gpt-4o · temperature 0</text><text x="440" y="268" class="s">structured answer</text>
+  <rect x="340" y="380" width="200" height="60" rx="10" class="ans"/>
+  <text x="440" y="406" class="t">search_pdf tool</text><text x="440" y="426" class="s">top-k similarity search</text>
+  <path d="M440,170 V196" class="a"/>
+  <path d="M415,280 V376" class="a"/><path d="M465,380 V284" class="a"/>
+  <text x="408" y="335" class="l" text-anchor="end">query</text>
+  <text x="472" y="335" class="l">chunks</text>
+  <path d="M340,410 H264" class="a"/>
+  <text x="302" y="400" class="l" text-anchor="middle">top-k</text>
+
+  <text x="44" y="500" class="ps" style="font-weight:600;fill:#1f2328">Key design choice</text>
+  <text x="44" y="522" class="ps">The tool records the exact chunks it retrieved, so faithfulness</text>
+  <text x="44" y="541" class="ps">and contextual relevancy are judged on real retrieval.</text>
+
+  <!-- ===== Right panel: Evaluation harness ===== -->
+  <rect x="610" y="20" width="550" height="550" rx="16" class="panel"/>
+  <text x="634" y="56" class="pt">Evaluation harness</text>
+  <text x="824" y="56" class="ps">DeepEval · LLM-as-a-judge</text>
+
+  <rect x="680" y="110" width="240" height="60" rx="10" class="evl"/>
+  <text x="800" y="136" class="t">Golden dataset</text><text x="800" y="156" class="s">20 questions + expected answers</text>
+  <rect x="680" y="200" width="240" height="80" rx="10" class="evl"/>
+  <text x="800" y="230" class="t">run_rag.py --k N</text><text x="800" y="250" class="s">asks every question</text><text x="800" y="268" class="s">saves answer + retrieved chunks</text>
+  <rect x="680" y="310" width="240" height="60" rx="10" class="evl"/>
+  <text x="800" y="336" class="t">DeepEval judge</text><text x="800" y="356" class="s">evaluate_run.py · pass at 0.7</text>
+  <rect x="680" y="400" width="240" height="60" rx="10" class="cmp"/>
+  <text x="800" y="426" class="t">Run summary</text><text x="800" y="446" class="s">runs/&lt;name&gt;/ scores per question</text>
+  <rect x="680" y="490" width="240" height="60" rx="10" class="cmp"/>
+  <text x="800" y="516" class="t">Compare + dashboard</text><text x="800" y="536" class="s">k=1/2/3/5 → pick k=3</text>
+  <path d="M800,170 V196" class="a"/><path d="M800,280 V306" class="a"/><path d="M800,370 V396" class="a"/><path d="M800,460 V486" class="a"/>
+
+  <rect x="950" y="270" width="190" height="200" rx="10" fill="#ffffff" stroke="#e08a00" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1045" y="296" class="t">4 metrics</text>
+  <text x="1045" y="324" class="t" style="font-size:13px">Answer relevancy</text><text x="1045" y="341" class="s">on-topic?</text>
+  <text x="1045" y="365" class="t" style="font-size:13px">Faithfulness</text><text x="1045" y="382" class="s">hallucination?</text>
+  <text x="1045" y="406" class="t" style="font-size:13px">Contextual relevancy</text><text x="1045" y="423" class="s">good retrieval?</text>
+  <text x="1045" y="447" class="t" style="font-size:13px">Correctness (GEval)</text><text x="1045" y="464" class="s">matches expected?</text>
+  <path d="M920,340 H946" class="a" style="stroke-dasharray:4 3"/>
+  <!-- ===== Cross arrows (drawn last, on top) ===== -->
+  <path d="M680,222 H544" class="x"/>
+  <path d="M540,262 H676" class="x"/>
+  <rect x="566" y="196" width="72" height="20" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="602" y="210" class="l" text-anchor="middle" style="font-style:normal;font-weight:600;fill:#1f2328">question</text>
+  <rect x="548" y="270" width="124" height="20" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="610" y="284" class="l" text-anchor="middle" style="font-style:normal;font-weight:600;fill:#1f2328">answer + chunks</text>
+</svg>
